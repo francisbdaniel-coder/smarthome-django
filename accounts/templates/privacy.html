@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Settings | Smart Home</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: #008c8c;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  padding: 30px 40px 10px 40px;
+}
+
+.page-header h1 {
+  margin-bottom: 5px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 85%;
+  max-width: 900px;
+  margin: auto;
+  padding-bottom: 40px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  margin-bottom: 15px;
+  color: #008c8c;
+}
+
+/* ===== SETTING ROW ===== */
+.setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.setting p {
+  font-size: 13px;
+  color: gray;
+  margin: 5px 0 0 0;
+}
+
+/* ===== TOGGLE ===== */
+.switch {
+  position: relative;
+  width: 45px;
+  height: 24px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ccc;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background: #008c8c;
+}
+
+input:checked + .slider:before {
+  transform: translateX(21px);
+}
+
+/* ===== SELECT ===== */
+select {
+  padding: 6px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* ===== BUTTONS ===== */
+.danger-btn {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.danger-btn:hover {
+  background-color: #c0392b;
+}
+
+.save-btn {
+  margin-top: 20px;
+  padding: 10px 18px;
+  background-color: #008c8c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save-btn:hover {
+  background-color: #006f6f;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  background: #eaeaea;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .setting {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .switch, select {
+    margin-top: 8px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div>Smart Home System</div>
+  <nav>
+    <a href="#">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>Privacy Settings</h1>
+  <p>Control your data, visibility, and security preferences</p>
+</section>
+
+<main class="container">
+
+  <!-- Data Privacy -->
+  <div class="card">
+    <h3>Data Privacy</h3>
+
+    <div class="setting">
+      <div>
+        <strong>Usage Analytics</strong>
+        <p>Help improve system performance</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="analytics">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>Location Access</strong>
+        <p>Enable location-based automation</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="location">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+  </div>
+
+  <!-- Visibility -->
+  <div class="card">
+    <h3>Visibility</h3>
+
+    <div class="setting">
+      <div>
+        <strong>Profile Visibility</strong>
+        <p>Choose who can see your profile</p>
+      </div>
+      <select id="visibility">
+        <option>Private</option>
+        <option>Home Members</option>
+        <option>Public</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Security -->
+  <div class="card">
+    <h3>Security</h3>
+
+    <div class="setting">
+      <div>
+        <strong>Two-Factor Authentication</strong>
+        <p>Add extra login protection</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="twoFactor">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <button class="danger-btn" onclick="deleteAccount()">Delete Account</button>
+
+  </div>
+
+  <!-- SAVE BUTTON -->
+  <div style="text-align: right;">
+    <button class="save-btn" onclick="saveSettings()">Save Changes</button>
+  </div>
+
+</main>
+
+<footer>
+Smart Home Automation System • Version 1.0.0 • © 2023
+</footer>
+
+<script>
+
+// Load saved settings when page opens
+window.onload = function() {
+  const savedSettings = JSON.parse(localStorage.getItem("privacySettings"));
+
+  if (savedSettings) {
+    document.getElementById("analytics").checked = savedSettings.analytics;
+    document.getElementById("location").checked = savedSettings.location;
+    document.getElementById("twoFactor").checked = savedSettings.twoFactor;
+    document.getElementById("visibility").value = savedSettings.visibility;
+  }
+};
+
+// Save settings
+function saveSettings() {
+  const settings = {
+    analytics: document.getElementById("analytics").checked,
+    location: document.getElementById("location").checked,
+    twoFactor: document.getElementById("twoFactor").checked,
+    visibility: document.getElementById("visibility").value
+  };
+
+  localStorage.setItem("privacySettings", JSON.stringify(settings));
+  alert("Settings saved successfully!");
+}
+
+// Delete account
+function deleteAccount() {
+  let confirmDelete = confirm("Are you sure you want to delete your account?");
+  if (confirmDelete) {
+    localStorage.removeItem("privacySettings");
+    alert("Account deleted successfully.");
+  }
+}
+
+</script>
+
+</body>
+</html>

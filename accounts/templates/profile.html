@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Home - User Profile</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+        }
+
+        .navbar {
+            background-color: #0fa3a3;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-logo {
+            width: 70px;
+            height: 70px;
+            background-color: #0fa3a3;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            margin-right: 20px;
+        }
+
+        .status {
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .online { color: green; }
+        .offline { color: red; }
+
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .summary-box {
+            background: #f7f9fb;
+            padding: 20px;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        .action-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .button {
+            background-color: #0fa3a3;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div>Smart Home System</div>
+    <div>
+        <a href="#">Dashboard</a>
+        <a href="#">Profile</a>
+        <a href="settings.html">Settings</a>
+    </div>
+</div>
+{% if messages %}
+    {% for message in messages %}
+        <div style="padding:10px; background:#d4edda; color:#155724; margin:10px;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+<div class="container">
+
+    <h2>USER PROFILE</h2>
+
+    <!-- Profile Card -->
+    <div class="card">
+        <div class="profile-header">
+            <div class="profile-info">
+                <div class="profile-logo" id="profileLogo">JP</div>
+                <div>
+                    <h3><strong>Username:</strong> {{ user.username }}</h3>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p>Role: Home Owner</p>
+                    <span id="statusText" class="status online">● Online</span>
+                </div>
+            </div>
+            <button onclick="toggleStatus()">Toggle Status</button>
+        </div>
+    </div>
+
+    <!-- Connected Home Summary -->
+    <div class="card">
+        <div class="section-title">CONNECTED HOME SUMMARY</div>
+        <div class="summary-grid">
+            <div class="summary-box">
+                <h3 id="totalDevices">42</h3>
+                <p>Total Devices</p>
+            </div>
+            <div class="summary-box">
+                <h3>6</h3>
+                <p>Rooms Configured</p>
+            </div>
+            <div class="summary-box">
+                <h3 id="activeDevices">39</h3>
+                <p>Active Devices</p>
+            </div>
+            <div class="summary-box">
+                <h3 id="inactiveDevices" style="color:red;">3</h3>
+                <p>Inactive / Offline</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+        <div class="section-title">QUICK ACTIONS</div>
+       <div class="action-item">
+    <a href="{% url 'edit_profile' %}" style="text-decoration:none; color:inherit;">
+        Edit Profile Information
+    </a>
+</div>
+
+<div class="action-item">
+    <a href="{% url 'change_password' %}" style="text-decoration:none; color:inherit;">
+        Change Password
+    </a>
+     <div class="action-item" onclick="logout()">Logout</div>
+
+    <!-- Activity Overview -->
+    <div class="card">
+        <div class="section-title">ACTIVITY OVERVIEW</div>
+        <ul id="activityLog">
+            <li>10:46 AM - Front Door Unlocked</li>
+            <li>10:45 AM - Living Room AC turned ON</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+
+function toggleStatus() {
+    const statusText = document.getElementById("statusText");
+    const active = document.getElementById("activeDevices");
+    const inactive = document.getElementById("inactiveDevices");
+
+    if (statusText.classList.contains("online")) {
+        statusText.classList.remove("online");
+        statusText.classList.add("offline");
+        statusText.innerHTML = "● Offline";
+
+        active.innerText = 35;
+        inactive.innerText = 7;
+
+        addActivity("System set to Offline Mode");
+    } else {
+        statusText.classList.remove("offline");
+        statusText.classList.add("online");
+        statusText.innerHTML = "● Online";
+
+        active.innerText = 39;
+        inactive.innerText = 3;
+
+        addActivity("System set to Online Mode");
+    }
+}
+
+function logout() {
+    const confirmLogout = confirm("Are you sure you want to logout?");
+    if (confirmLogout) {
+        alert("Logged out successfully.");
+        addActivity("User logged out");
+    }
+}
+
+function addActivity(message) {
+    const log = document.getElementById("activityLog");
+    const li = document.createElement("li");
+    const time = new Date().toLocaleTimeString();
+    li.innerText = time + " - " + message;
+    log.prepend(li);
+}
+
+</script>
+
+</body>
+</html>

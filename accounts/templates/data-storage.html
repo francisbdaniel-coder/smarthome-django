@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data & Storage | Smart Home</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: #008c8c;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* ===== HEADER ===== */
+.page-header {
+  padding: 30px 40px 10px 40px;
+}
+
+.container {
+  width: 85%;
+  max-width: 900px;
+  margin: auto;
+  padding-bottom: 40px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+  color: #008c8c;
+  margin-bottom: 15px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.primary-btn {
+  background-color: #008c8c;
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #006f6f;
+}
+
+.danger-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.danger-btn:hover {
+  background-color: #c0392b;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  background: #eaeaea;
+  font-size: 14px;
+}
+
+pre {
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 5px;
+  overflow-x: auto;
+  max-height: 200px;
+}
+
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div>Smart Home System</div>
+  <nav>
+    <a href="#">Dashboard</a>
+    <a href="settings.html">Settings</a>
+    <a href="profile.html">Profile</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>System Data & Storage</h1>
+  <p>Manage devices, automations, logs and overall storage</p>
+</section>
+
+<main class="container">
+
+  <!-- Devices -->
+  <div class="card">
+    <h3>Connected Devices</h3>
+    <pre id="deviceData"></pre>
+  </div>
+
+  <!-- Automations -->
+  <div class="card">
+    <h3>Automation Rules</h3>
+    <pre id="automationData"></pre>
+  </div>
+
+  <!-- Energy Logs -->
+  <div class="card">
+    <h3>Energy Usage Logs</h3>
+    <pre id="energyData"></pre>
+  </div>
+
+  <!-- Storage Info -->
+  <div class="card">
+    <h3>Storage Usage</h3>
+    <p id="storageInfo"></p>
+    <button class="btn primary-btn" onclick="refreshData()">Refresh</button>
+    <button class="btn danger-btn" onclick="clearAllData()">Clear All System Data</button>
+  </div>
+
+</main>
+
+<footer>
+Smart Home Automation System • Version 1.0.0 • © 2023
+</footer>
+
+<script>
+
+/* ===== SAMPLE SYSTEM DATA (If empty, create demo data) ===== */
+function initializeDemoData() {
+  if (!localStorage.getItem("devices")) {
+    const devices = [
+      { name: "Living Room Light", status: "ON" },
+      { name: "Smart Fan", status: "OFF" },
+      { name: "Security Camera", status: "ACTIVE" }
+    ];
+    localStorage.setItem("devices", JSON.stringify(devices));
+  }
+
+  if (!localStorage.getItem("automations")) {
+    const automations = [
+      { rule: "Turn on lights at 6 PM" },
+      { rule: "Turn off fan at 11 PM" }
+    ];
+    localStorage.setItem("automations", JSON.stringify(automations));
+  }
+
+  if (!localStorage.getItem("energyLogs")) {
+    const energyLogs = [
+      { day: "Monday", usage: "5 kWh" },
+      { day: "Tuesday", usage: "4.5 kWh" }
+    ];
+    localStorage.setItem("energyLogs", JSON.stringify(energyLogs));
+  }
+}
+
+/* ===== LOAD DATA ===== */
+function refreshData() {
+  document.getElementById("deviceData").textContent =
+    JSON.stringify(JSON.parse(localStorage.getItem("devices")), null, 2);
+
+  document.getElementById("automationData").textContent =
+    JSON.stringify(JSON.parse(localStorage.getItem("automations")), null, 2);
+
+  document.getElementById("energyData").textContent =
+    JSON.stringify(JSON.parse(localStorage.getItem("energyLogs")), null, 2);
+
+  calculateStorage();
+}
+
+/* ===== STORAGE CALCULATION ===== */
+function calculateStorage() {
+  let total = 0;
+
+  for (let key in localStorage) {
+    if (localStorage.hasOwnProperty(key)) {
+      total += localStorage[key].length;
+    }
+  }
+
+  document.getElementById("storageInfo").textContent =
+    "Approximate total storage used: " + total + " characters";
+}
+
+/* ===== CLEAR SYSTEM DATA ===== */
+function clearAllData() {
+  const confirmClear = confirm("This will remove ALL Smart Home data. Continue?");
+  if (confirmClear) {
+    localStorage.clear();
+    alert("All system data cleared.");
+    location.reload();
+  }
+}
+
+/* ===== INIT ===== */
+window.onload = function() {
+  initializeDemoData();
+  refreshData();
+};
+
+</script>
+
+</body>
+</html>

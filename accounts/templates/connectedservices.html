@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connected Services | Smart Home</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: #008c8c;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* ===== HEADER ===== */
+.page-header {
+  padding: 30px 40px 10px 40px;
+}
+
+.container {
+  width: 85%;
+  max-width: 900px;
+  margin: auto;
+  padding-bottom: 40px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.service {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.status {
+  font-weight: bold;
+}
+
+.connected {
+  color: green;
+}
+
+.disconnected {
+  color: red;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.connect-btn {
+  background-color: #008c8c;
+  color: white;
+}
+
+.disconnect-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.connect-btn:hover {
+  background-color: #006f6f;
+}
+
+.disconnect-btn:hover {
+  background-color: #c0392b;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  background: #eaeaea;
+  font-size: 14px;
+}
+
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div>Smart Home System</div>
+  <nav>
+    <a href="#">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>Connected Services</h1>
+  <p>Manage third-party integrations and external services</p>
+</section>
+
+<main class="container">
+
+  <div class="card">
+
+    <div class="service">
+      <div>
+        <strong>Google Assistant</strong><br>
+        <span id="googleStatus" class="status"></span>
+      </div>
+      <button id="googleBtn" class="btn"></button>
+    </div>
+
+    <div class="service">
+      <div>
+        <strong>Amazon Alexa</strong><br>
+        <span id="alexaStatus" class="status"></span>
+      </div>
+      <button id="alexaBtn" class="btn"></button>
+    </div>
+
+    <div class="service">
+      <div>
+        <strong>Smart Energy Cloud</strong><br>
+        <span id="cloudStatus" class="status"></span>
+      </div>
+      <button id="cloudBtn" class="btn"></button>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+Smart Home Automation System • Version 1.0.0 • © 2023
+</footer>
+
+<script>
+
+// Initialize default connection states
+function initializeServices() {
+  if (!localStorage.getItem("connectedServices")) {
+    const services = {
+      google: false,
+      alexa: false,
+      cloud: false
+    };
+    localStorage.setItem("connectedServices", JSON.stringify(services));
+  }
+}
+
+// Update UI
+function updateUI() {
+  const services = JSON.parse(localStorage.getItem("connectedServices"));
+
+  updateService("google", services.google);
+  updateService("alexa", services.alexa);
+  updateService("cloud", services.cloud);
+}
+
+// Update individual service
+function updateService(serviceName, isConnected) {
+  const statusEl = document.getElementById(serviceName + "Status");
+  const btnEl = document.getElementById(serviceName + "Btn");
+
+  if (isConnected) {
+    statusEl.textContent = "Connected";
+    statusEl.className = "status connected";
+    btnEl.textContent = "Disconnect";
+    btnEl.className = "btn disconnect-btn";
+  } else {
+    statusEl.textContent = "Not Connected";
+    statusEl.className = "status disconnected";
+    btnEl.textContent = "Connect";
+    btnEl.className = "btn connect-btn";
+  }
+
+  btnEl.onclick = function() {
+    toggleService(serviceName);
+  };
+}
+
+// Toggle connection
+function toggleService(serviceName) {
+  const services = JSON.parse(localStorage.getItem("connectedServices"));
+  services[serviceName] = !services[serviceName];
+  localStorage.setItem("connectedServices", JSON.stringify(services));
+  updateUI();
+}
+
+// Init
+window.onload = function() {
+  initializeServices();
+  updateUI();
+};
+
+</script>
+
+</body>
+</html>
