@@ -1,15 +1,24 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
+
+# Virtual Environment
+venv/
+env/
+thisvirt/
 
 # Django
 db.sqlite3
 *.log
+media/
 
-# Virtual environment
-venv/
-env/
+# Static files
+staticfiles/
 
 # VS Code
 .vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
